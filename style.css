@@ -1,0 +1,934 @@
+/* ===========================
+   RESET
+=========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+
+    font-family: 'Segoe UI',sans-serif;
+
+    overflow-x:hidden;
+
+    background:linear-gradient(135deg,#180024,#4b006e,#ff4f9a);
+
+    color:white;
+
+    min-height:100vh;
+
+}
+
+
+/* ===========================
+   FONDO
+=========================== */
+
+.stars{
+
+    position:fixed;
+
+    top:0;
+
+    left:0;
+
+    width:100%;
+
+    height:100%;
+
+    z-index:-2;
+
+    background-image:
+
+    radial-gradient(white 1px,transparent 1px);
+
+    background-size:45px 45px;
+
+    animation:starsMove 30s linear infinite;
+
+    opacity:.4;
+
+}
+
+
+@keyframes starsMove{
+
+from{
+
+background-position:0 0;
+
+}
+
+to{
+
+background-position:1000px 700px;
+
+}
+
+}
+
+
+
+.hearts{
+
+position:fixed;
+
+top:0;
+
+left:0;
+
+width:100%;
+
+height:100%;
+
+pointer-events:none;
+
+z-index:-1;
+
+}
+
+
+
+/* ===========================
+SECCIONES
+=========================== */
+
+section{
+
+display:none;
+
+min-height:100vh;
+
+padding:40px;
+
+justify-content:center;
+
+align-items:center;
+
+flex-direction:column;
+
+text-align:center;
+
+}
+
+
+#inicio{
+
+display:flex;
+
+}
+
+
+
+/* ===========================
+TÍTULOS
+=========================== */
+
+h1{
+
+font-size:55px;
+
+margin-bottom:20px;
+
+text-shadow:0 0 20px pink;
+
+}
+
+
+
+h2{
+
+font-size:40px;
+
+margin-bottom:30px;
+
+}
+
+
+
+p{
+
+font-size:22px;
+
+line-height:1.8;
+
+}
+
+
+
+/* ===========================
+BOTONES
+=========================== */
+
+button{
+
+margin-top:35px;
+
+padding:15px 45px;
+
+border:none;
+
+border-radius:50px;
+
+background:#ff2d7a;
+
+color:white;
+
+font-size:20px;
+
+cursor:pointer;
+
+transition:.4s;
+
+box-shadow:0 0 20px #ff7db3;
+
+}
+
+
+
+button:hover{
+
+transform:scale(1.08);
+
+background:#ff4d94;
+
+box-shadow:0 0 40px #ff7db3;
+
+}
+
+
+
+/* ===========================
+SOBRE
+=========================== */
+
+.envelope{
+
+position:relative;
+
+width:320px;
+
+height:220px;
+
+background:#ff8fb1;
+
+border-radius:10px;
+
+cursor:pointer;
+
+transition:.6s;
+
+box-shadow:0 20px 45px rgba(0,0,0,.35);
+
+}
+
+
+
+.cover{
+
+position:absolute;
+
+top:0;
+
+left:0;
+
+width:100%;
+
+height:110px;
+
+background:#ff5d93;
+
+clip-path:polygon(0 0,100% 0,50% 100%);
+
+transform-origin:top;
+
+transition:.8s;
+
+}
+
+
+
+.letter{
+
+position:absolute;
+
+left:50%;
+
+bottom:0;
+
+transform:translateX(-50%);
+
+width:88%;
+
+height:180px;
+
+background:white;
+
+border-radius:12px;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+font-size:60px;
+
+color:#ff2d7a;
+
+transition:.8s;
+
+}
+
+
+
+/* cuando se abra el sobre */
+.envelope.open .cover{
+
+transform:rotateX(180deg);
+
+}
+
+
+
+.envelope.open .letter{
+
+transform:translate(-50%,-140px);
+
+}
+
+
+
+/* ===========================
+CARTA
+=========================== */
+
+.paper{
+
+background:white;
+
+color:#333;
+
+padding:45px;
+
+border-radius:20px;
+
+width:85%;
+
+max-width:700px;
+
+box-shadow:0 0 35px rgba(255,255,255,.35);
+
+animation:paperShow .8s;
+
+}
+
+
+
+.paper h2{
+
+color:#ff2d7a;
+
+}
+
+
+
+#typing{
+
+min-height:220px;
+
+font-size:22px;
+
+text-align:left;
+
+white-space:pre-line;
+
+line-height:1.9;
+
+}
+
+
+
+@keyframes paperShow{
+
+from{
+
+opacity:0;
+
+transform:translateY(100px);
+
+}
+
+to{
+
+opacity:1;
+
+transform:translateY(0);
+
+}
+
+}
+
+
+
+/* ===========================
+CONTADOR
+=========================== */
+
+#time{
+
+font-size:42px;
+
+margin-top:30px;
+
+font-weight:bold;
+
+text-shadow:0 0 15px white;
+
+}
+
+/*====================================
+TIMELINE
+====================================*/
+
+.timeline{
+
+width:90%;
+
+max-width:850px;
+
+margin-top:40px;
+
+position:relative;
+
+padding-left:40px;
+
+}
+
+.timeline::before{
+
+content:"";
+
+position:absolute;
+
+left:12px;
+
+top:0;
+
+bottom:0;
+
+width:4px;
+
+background:#ffffff;
+
+border-radius:20px;
+
+}
+
+.event{
+
+position:relative;
+
+margin-bottom:50px;
+
+background:rgba(255,255,255,.12);
+
+padding:25px;
+
+border-radius:20px;
+
+backdrop-filter:blur(8px);
+
+transition:.4s;
+
+box-shadow:0 0 15px rgba(255,255,255,.15);
+
+}
+
+.event:hover{
+
+transform:translateX(10px);
+
+box-shadow:0 0 25px rgba(255,255,255,.35);
+
+}
+
+.event::before{
+
+content:"❤️";
+
+position:absolute;
+
+left:-42px;
+
+top:25px;
+
+font-size:24px;
+
+}
+
+.event h3{
+
+font-size:28px;
+
+margin-bottom:10px;
+
+color:#ffd4e8;
+
+}
+
+.event p{
+
+font-size:18px;
+
+line-height:1.7;
+
+}
+
+
+/*====================================
+50 RAZONES
+====================================*/
+
+.reasonBox{
+
+margin-top:40px;
+
+width:90%;
+
+max-width:700px;
+
+background:white;
+
+color:#333;
+
+padding:45px;
+
+border-radius:25px;
+
+box-shadow:0 0 35px rgba(255,255,255,.35);
+
+transition:.5s;
+
+animation:fadeReason .8s;
+
+}
+
+#number{
+
+font-size:80px;
+
+color:#ff2d7a;
+
+margin-bottom:20px;
+
+}
+
+#reason{
+
+font-size:26px;
+
+font-weight:500;
+
+line-height:1.8;
+
+}
+
+@keyframes fadeReason{
+
+from{
+
+opacity:0;
+
+transform:scale(.8);
+
+}
+
+to{
+
+opacity:1;
+
+transform:scale(1);
+
+}
+
+}
+
+
+/*====================================
+FINAL
+====================================*/
+
+#final{
+
+text-align:center;
+
+}
+
+#final h1{
+
+font-size:65px;
+
+margin-bottom:25px;
+
+animation:pulse 2s infinite;
+
+}
+
+#final p{
+
+font-size:26px;
+
+margin:15px 0;
+
+}
+
+@keyframes pulse{
+
+0%{
+
+transform:scale(1);
+
+}
+
+50%{
+
+transform:scale(1.05);
+
+}
+
+100%{
+
+transform:scale(1);
+
+}
+
+}
+
+
+/*====================================
+CORAZONES FLOTANTES
+====================================*/
+
+.heart{
+
+position:fixed;
+
+bottom:-50px;
+
+color:#ff5d93;
+
+font-size:20px;
+
+animation:heartUp linear forwards;
+
+pointer-events:none;
+
+z-index:9999;
+
+}
+
+@keyframes heartUp{
+
+0%{
+
+transform:translateY(0) rotate(0deg);
+
+opacity:1;
+
+}
+
+100%{
+
+transform:translateY(-110vh) rotate(360deg);
+
+opacity:0;
+
+}
+
+}
+
+
+/*====================================
+BRILLO EN BOTONES
+====================================*/
+
+button{
+
+position:relative;
+
+overflow:hidden;
+
+}
+
+button::before{
+
+content:"";
+
+position:absolute;
+
+top:0;
+
+left:-120%;
+
+width:80%;
+
+height:100%;
+
+background:rgba(255,255,255,.4);
+
+transform:skewX(-30deg);
+
+transition:.8s;
+
+}
+
+button:hover::before{
+
+left:150%;
+
+}
+
+
+/*====================================
+EFECTO CRISTAL
+====================================*/
+
+.paper,
+.reasonBox,
+.event{
+
+border:1px solid rgba(255,255,255,.2);
+
+}
+
+
+/*====================================
+SCROLL
+====================================*/
+
+::-webkit-scrollbar{
+
+width:10px;
+
+}
+
+::-webkit-scrollbar-track{
+
+background:#2d003d;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+background:#ff4d94;
+
+border-radius:20px;
+
+}
+
+
+/*====================================
+RESPONSIVE
+====================================*/
+
+@media(max-width:768px){
+
+h1{
+
+font-size:38px;
+
+}
+
+h2{
+
+font-size:30px;
+
+}
+
+p{
+
+font-size:18px;
+
+}
+
+.paper{
+
+padding:30px;
+
+}
+
+#typing{
+
+font-size:18px;
+
+}
+
+.envelope{
+
+width:260px;
+
+height:180px;
+
+}
+
+.letter{
+
+height:145px;
+
+font-size:45px;
+
+}
+
+.reasonBox{
+
+padding:30px;
+
+}
+
+#number{
+
+font-size:60px;
+
+}
+
+#reason{
+
+font-size:20px;
+
+}
+
+.timeline{
+
+padding-left:30px;
+
+}
+
+.event::before{
+
+left:-36px;
+
+}
+
+#time{
+
+font-size:28px;
+
+}
+
+}
+
+/*==============================
+LISTA DE RAZONES
+==============================*/
+
+#groupTitle{
+
+    color:#ff2d7a;
+
+    margin-bottom:25px;
+
+    font-size:35px;
+
+}
+
+#reasonList{
+
+    text-align:left;
+
+    font-size:22px;
+
+    line-height:2;
+
+}
+
+#reasonList p{
+
+    margin:15px 0;
+
+    animation:aparecer .5s;
+
+}
+
+/*==============================
+BOTÓN CONTINUAR
+==============================*/
+
+#nextBtn{
+
+display:none;
+
+animation:subir .8s;
+
+}
+
+@keyframes subir{
+
+0%{
+
+opacity:0;
+
+transform:translateY(40px);
+
+}
+
+100%{
+
+opacity:1;
+
+transform:translateY(0);
+
+}
+
+}
+
+/*==============================
+BOTÓN DE MÚSICA
+==============================*/
+
+.music-btn{
+
+    position:fixed;
+
+    top:20px;
+
+    right:20px;
+
+    width:55px;
+
+    height:55px;
+
+    border-radius:50%;
+
+    border:none;
+
+    background:rgba(255,255,255,.2);
+
+    backdrop-filter:blur(10px);
+
+    color:white;
+
+    font-size:24px;
+
+    cursor:pointer;
+
+    z-index:9999;
+
+    transition:.3s;
+
+}
+
+.music-btn:hover{
+
+    transform:scale(1.1);
+
+    background:rgba(255,255,255,.35);
+
+}
